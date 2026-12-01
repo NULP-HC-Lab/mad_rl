@@ -1,0 +1,4 @@
+Policy and foothold prediction model: Watch Your Step (Heyrman, Li, Dadiotis, Hutter, ETH Zurich,
+arXiv 2610.29612), github.com/leggedrobotics/foothold-prediction-model at 20009c33639a55c100c21e0c4747bec13b22f161,
+demo/model_10000.pt and demo/foot_model_10002.pt, MIT License, Copyright (c) 2026 ETH Zurich.
+Converted to ONNX (one graph: FPM, foothold patch gather, policy MLP) for MuJoCo; weights unchanged.

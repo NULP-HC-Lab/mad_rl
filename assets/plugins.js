@@ -293,10 +293,15 @@ var KeyboardVelocity = class {
     const params = config.perception;
     this.perception = params ? new Perception(context, params) : null;
     this.legend = document.createElement("div");
-    this.legend.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:10;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font:11px/1.5 system-ui,sans-serif;pointer-events:none";
+    this.legend.style.cssText = "position:fixed;left:12px;bottom:44px;z-index:10;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font:11px/1.5 system-ui,sans-serif;pointer-events:none";
     const dot = (rgb) => `<span style="color:${rgb}">&#9679;</span>`;
     this.legend.innerHTML = `${dot("#e11d8f")} predicted footholds &nbsp; ${dot("#22c55e")}${dot("#3b82f6")} patches the policy reads &nbsp; ${dot("#d8d27a")} full map (not used) &nbsp; <b>V</b> hides`;
     if (this.perception) document.body.appendChild(this.legend);
+    this.controls = document.createElement("div");
+    this.controls.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:10;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:12px/1.5 system-ui,sans-serif;pointer-events:none";
+    const k = (key) => `<kbd style="display:inline-block;min-width:1.4em;text-align:center;padding:0 3px;border:1px solid #fff8;border-radius:3px;font:inherit;font-weight:600">${key}</kbd>`;
+    this.controls.innerHTML = `${k("W")}${k("S")} forward / back &nbsp; ${k("A")}${k("D")} sideways &nbsp; ${k("Q")}${k("E")} turn &nbsp; ${k("R")} reset to start` + (this.perception ? ` &nbsp; ${k("V")} perception view` : "") + ` &nbsp; <span style="opacity:.75">click the scene first if keys do nothing</span>`;
+    document.body.appendChild(this.controls);
     const hide = () => {
       const row = document.querySelector('label[for="policy-select"]')?.closest(".mantine-Flex-root")?.parentElement;
       if (row instanceof HTMLElement && row.style.display !== "none") row.style.display = "none";
@@ -312,6 +317,7 @@ var KeyboardVelocity = class {
   held = /* @__PURE__ */ new Set();
   cmd = new Float32Array(3);
   legend;
+  controls;
   perception;
   onDown;
   onUp;
@@ -360,6 +366,7 @@ var KeyboardVelocity = class {
     window.removeEventListener("keyup", this.onUp);
     window.removeEventListener("blur", this.onBlur);
     this.legend.remove();
+    this.controls.remove();
     this.hidePolicyRow.disconnect();
     this.perception?.dispose();
   }
